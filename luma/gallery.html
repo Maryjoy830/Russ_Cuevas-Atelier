@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Russ Cuevas</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+  <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+  
+</head>
+
+<body>
+
+<header>
+  <nav class="navbar">
+    <a href="RC.html" class="logo">
+      <img src="Pictures/rc.png" alt="Russ Cuevas Logo" width="150%" height="150%">
+    </a>
+
+    <div class="menu-toggle" id="mobile-menu">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+
+    <div class="navbtns">
+      <button class="gallery-btn">Gallery </button>
+      <ul class="dropdown-menu" id="galleryDropdown" style="display: none;">
+        <li>Bridal ⯆
+          <ul class="sub-menu">
+            <li onclick="loadGallery('Wedding Gown')">Wedding Gown</li>
+            <li onclick="loadGallery('Principal Sponsor')">Principal Sponsor</li>
+          </ul>
+        </li>
+        <li>Evening Wear ⯆
+          <ul class="sub-menu">
+            <li onclick="loadGallery('Evening Gown')">Evening Gown</li>
+            <li onclick="loadGallery('Formal Wear')">Formal Wear</li>
+          </ul>
+        </li>
+        <li onclick="loadGallery('Prom')">Prom</li>
+      </ul>
+      <a href="appointment.html">Book Appointment</a>
+      <a href="Quote.html">Get A Quote</a>
+      <a href="#about">About Us</a>
+    </div>
+
+    <div class="user-section">
+      <a href="#" class="user-icon">
+        <img src="Pictures/user.png" alt="User Profile" width="40" height="40">
+      </a>
+    </div>
+  </nav>
+</header>
+
+<main class="home">
+  <!-- Gallery Section -->
+  <div class="gallery-section" id="gallerySection" style="display: none;">
+    <div class="gallery-title" id="galleryTitle">Gallery</div>
+    <div class="gallery-container" id="galleryContainer">
+      <!-- Gallery Images Load Here -->
+    </div>
+  </div>
+
+  <!-- Image Overlay -->
+  <div id="imageOverlay" class="overlay">
+    <button class="close-btn" onclick="closeOverlay()">×</button>
+    <button class="nav-btn prev-btn" onclick="prevImage()">❮</button>
+    <button class="nav-btn next-btn" onclick="nextImage()">❯</button>
+    <div id="overlayImages">
+      <!-- Carousel will be inserted here by JavaScript -->
+    </div>
+  </div>
+
+  
+</main>
+
+<!-- Scripts -->
+<script>
+  // Mobile menu toggle
+  document.getElementById('mobile-menu').addEventListener('click', function () {
+    document.querySelector('.navbtns').classList.toggle('active');
+    this.classList.toggle('active');
+  });
+
+  // Gallery dropdown toggle
+  document.querySelector('.gallery-btn').addEventListener('click', function () {
+    const dropdown = document.getElementById('galleryDropdown');
+    dropdown.style.display = dropdown.style.display === 'none' ? 'block' : 'none';
+  });
+
+  // Close dropdowns when clicking outside
+  document.addEventListener('click', function(event) {
+    const isGalleryBtn = event.target.closest('.gallery-btn');
+    const isDropdown = event.target.closest('#galleryDropdown');
+    
+    // If click is outside gallery button and dropdown
+    if (!isGalleryBtn && !isDropdown) {
+      document.getElementById('galleryDropdown').style.display = 'none';
+    }
+  });
+
+  // Gallery and Overlay Logic
+  let currentImages = [];
+  let currentIndex = 0;
+
+  const galleryImages = {
+    "Wedding Gown": [
+      { thumbnail: "Pictures/wedding dress.jpg", images: ["Pictures/a1.jpg", "Pictures/a2.jpg", "Pictures/wedding dress.jpg"] },
+      { thumbnail: "Pictures/wed2.jpg", images: ["Pictures/aweb2.jpg", "Pictures/aweb3.jpg", "Pictures/aweb2.jpg"] },
+      { thumbnail: "Pictures/3.jpg", images:  ["Pictures/3.jpg", "Pictures/4.jpg", "Pictures/5.jpg"] },
+      { thumbnail: "Pictures/3.jpg", images: ["Pictures/3.jpg", "Pictures/4.jpg", "Pictures/5.jpg"] },
+      { thumbnail: "Pictures/3.jpg", images: ["Pictures/3.jpg", "Pictures/4.jpg", "Pictures/5.jpg"] }
+    ],
+    "Principal Sponsor": [
+      { thumbnail: "Pictures/3.jpg", images: ["Pictures/3.jpg", "Pictures/4.jpg", "Pictures/5.jpg"] },
+      { thumbnail: "Pictures/wed2.jpg", images: ["Pictures/aweb2.jpg", "Pictures/aweb3.jpg", "Pictures/aweb2.jpg"] },
+      { thumbnail: "Pictures/wed2.jpg", images: ["Pictures/aweb2.jpg", "Pictures/aweb3.jpg", "Pictures/aweb2.jpg"] },      
+      { thumbnail: "Pictures/wed2.jpg", images: ["Pictures/aweb2.jpg", "Pictures/aweb3.jpg", "Pictures/aweb2.jpg"] }
+    ],
+    "Evening Gown": [
+    { thumbnail: "Pictures/3.jpg", images: ["Pictures/3.jpg", "Pictures/4.jpg", "Pictures/5.jpg"] },
+      { thumbnail: "Pictures/wed2.jpg", images: ["Pictures/aweb2.jpg", "Pictures/aweb3.jpg", "Pictures/aweb2.jpg"] },
+      { thumbnail: "Pictures/wed2.jpg", images: ["Pictures/aweb2.jpg", "Pictures/aweb3.jpg", "Pictures/aweb2.jpg"] }
+
+    ],
+    "Formal Wear": [
+    { thumbnail: "Pictures/3.jpg", images: ["Pictures/3.jpg", "Pictures/4.jpg", "Pictures/5.jpg"] },
+      { thumbnail: "Pictures/wed2.jpg", images: ["Pictures/aweb2.jpg", "Pictures/aweb3.jpg", "Pictures/aweb2.jpg"] },
+      { thumbnail: "Pictures/wed2.jpg", images: ["Pictures/aweb2.jpg", "Pictures/aweb3.jpg", "Pictures/aweb2.jpg"] },      
+      { thumbnail: "Pictures/wed2.jpg", images: ["Pictures/aweb2.jpg", "Pictures/aweb3.jpg", "Pictures/aweb2.jpg"] }
+
+    ],
+    "Prom": [
+    { thumbnail: "Pictures/3.jpg", images: ["Pictures/3.jpg", "Pictures/4.jpg", "Pictures/5.jpg"] },
+      { thumbnail: "Pictures/wed2.jpg", images: ["Pictures/aweb2.jpg", "Pictures/aweb3.jpg", "Pictures/aweb2.jpg"] },
+      { thumbnail: "Pictures/wed2.jpg", images: ["Pictures/aweb2.jpg", "Pictures/aweb3.jpg", "Pictures/aweb2.jpg"] },      
+      { thumbnail: "Pictures/wed2.jpg", images: ["Pictures/aweb2.jpg", "Pictures/aweb3.jpg", "Pictures/aweb2.jpg"] }
+
+
+    ]
+  };
+
+  function loadGallery(category) {
+    const galleryTitle = document.getElementById("galleryTitle");
+    const galleryContainer = document.getElementById("galleryContainer");
+    const gallerySection = document.getElementById("gallerySection");
+    const homeSection = document.querySelector(".slider"); // Get the home slider section
+
+    // Close the dropdown menu
+    document.getElementById('galleryDropdown').style.display = 'none';
+    
+    // Close mobile menu if open
+    document.querySelector('.navbtns').classList.remove('active');
+    document.getElementById('mobile-menu').classList.remove('active');
+    
+    // Hide home section and show gallery
+    if (homeSection) {
+      homeSection.style.display = "none";
+    }
+
+    galleryTitle.textContent = `Collections - ${category}`;
+    galleryContainer.innerHTML = "";
+
+    if (galleryImages[category]) {
+      galleryImages[category].forEach(item => {
+        const div = document.createElement("div");
+        div.className = "gallery-item";
+
+        const img = document.createElement("img");
+        img.src = item.thumbnail;
+        img.alt = category;
+
+        img.addEventListener("click", function () {
+          const overlay = document.getElementById("imageOverlay");
+          const overlayImages = document.getElementById("overlayImages");
+
+          overlayImages.innerHTML = "";
+          currentImages = item.images;
+          currentIndex = 0;
+
+          // Create carousel container
+          const carouselContainer = document.createElement("div");
+          carouselContainer.className = "carousel-container";
+          
+          // Create carousel slider
+          const carouselSlider = document.createElement("div");
+          carouselSlider.className = "carousel-slider";
+          
+          // Create slides for each image
+          currentImages.forEach((img, index) => {
+            const slide = document.createElement("div");
+            slide.className = "carousel-slide";
+            
+            // Position slides relative to center
+            const offset = index - currentIndex;
+            const width = 300; // Base width for slides
+            
+            slide.style.width = (index === currentIndex) ? '510px' : '510px';
+            slide.style.left = `calc(50% - 175px + ${offset * (width * 0.8)}px)`;
+            
+            if (index === currentIndex) {
+              slide.classList.add("active");
+            }
+            
+            const imgElement = document.createElement("img");
+            imgElement.src = img;
+            imgElement.alt = category;
+            
+            slide.appendChild(imgElement);
+            carouselSlider.appendChild(slide);
+          });
+          
+          carouselContainer.appendChild(carouselSlider);
+          overlayImages.appendChild(carouselContainer);
+          
+          overlay.style.display = "flex";
+        });
+
+        div.appendChild(img);
+        galleryContainer.appendChild(div);
+      });
+
+      gallerySection.style.display = "block";
+    }
+  }
+
+  // Add a function to go back to home from gallery
+  function returnToHome() {
+    document.getElementById("gallerySection").style.display = "none";
+    document.querySelector(".slider").style.display = "block";
+  }
+
+  function closeOverlay() {
+    document.getElementById("imageOverlay").style.display = "none";
+  }
+
+  function updateCarousel() {
+    if (currentImages.length === 0) return;
+    
+    const slides = document.querySelectorAll('.carousel-slide');
+    
+    slides.forEach((slide, index) => {
+      // Reset classes
+      slide.classList.remove("active");
+      
+      // Position slides
+      const offset = index - currentIndex;
+      const width = 510; // Base width for slides
+      
+      // Set size based on position
+      slide.style.width = (index === currentIndex) ? '530px' : '510px';
+      
+      // Position horizontally
+      slide.style.left = `calc(50% - 175px + ${offset * (width * 0.8)}px)`;
+      
+      // Add active class to current slide
+      if (index === currentIndex) {
+        slide.classList.add("active");
+      }
+      
+      // Set z-index based on distance from active
+      slide.style.zIndex = 10 - Math.abs(offset);
+      
+      // Set opacity based on distance
+      if (Math.abs(offset) > 2) {
+        slide.style.opacity = 0;
+      } else if (Math.abs(offset) > 1) {
+        slide.style.opacity = 0.3;
+      } else if (Math.abs(offset) === 1) {
+        slide.style.opacity = 0.7;
+      } else {
+        slide.style.opacity = 1;
+      }
+    });
+  }
+
+  function prevImage() {
+    if (currentImages.length <= 1) return;
+    
+    currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+    updateCarousel();
+  }
+
+  function nextImage() {
+    if (currentImages.length <= 1) return;
+    
+    currentIndex = (currentIndex + 1) % currentImages.length;
+    updateCarousel();
+  }
+
+  // Add keyboard event listeners for navigation
+  document.addEventListener('keydown', function(e) {
+    if (document.getElementById("imageOverlay").style.display === "flex") {
+      if (e.key === "ArrowLeft") {
+        prevImage();
+      } else if (e.key === "ArrowRight") {
+        nextImage();
+      } else if (e.key === "Escape") {
+        closeOverlay();
+      }
+    }
+  });
+
+  // Main slider initialization
+  let slider = document.querySelector('.slider .list');
+  let items = document.querySelectorAll('.slider .list .item');
+  let dots = document.querySelectorAll('.slider .dots li');
+  let active = 0;
+  let lengthItems = items.length - 1;
+
+  // Initialize slider
+  function reloadSlider(){
+    // Remove active class from all items and dots
+    items.forEach(item => item.classList.remove('active'));
+    dots.forEach(dot => dot.classList.remove('active'));
+    
+    // Add active class to current item and dot
+    items[active].classList.add('active');
+    dots[active].classList.add('active');
+
+    // Set transform for slider
+    slider.style.transform = `translateX(-${active * 100}%)`;
+  }
+
+  // Auto slide
+  let autoSlide = setInterval(() => {
+    active = active >= lengthItems ? 0 : active + 1;
+    reloadSlider();
+  }, 5000);
+
+  // Click on dots
+  dots.forEach((dot, index) => {
+    dot.addEventListener('click', () => {
+      active = index;
+      reloadSlider();
+      clearInterval(autoSlide);
+      autoSlide = setInterval(() => {
+        active = active >= lengthItems ? 0 : active + 1;
+        reloadSlider();
+      }, 5000);
+    });
+  });
+
+  // Initialize slider on page load
+  reloadSlider();
+</script>
+
+</body>
+</html>

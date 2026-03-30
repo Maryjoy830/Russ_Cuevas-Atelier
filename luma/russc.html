@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Russ Cuevas</title>
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+        <link rel="stylesheet" href="css/style.css">
+
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+
+
+    </head>
+    <body>
+    <!-- header section starts -->
+
+    <header>
+
+        <input type="checkbox" name="" id="toggler">
+        <label for="toggler" class="fas fa-bars"></label>
+
+        <a href="russc.html" class="logo-box">
+            <div class="logo-text">R|C</div>
+            <div class="logo-subtext">Russ Cuevas</div>
+        </a>
+
+        <nav class="navbar">
+            <div class="dropdown">
+                <a href="#gallery">Gallery<i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-content">
+                    <a href="#wedding">Wedding</a>
+                    <a href="#events">Events</a>
+                    <a href="#portraits">Portraits</a>
+                </div>
+            </div>
+            <a href="getAppointment.php">Book Appointment</a>
+			<a href="getAQuote.php">Get A Quote</a>
+            <a href="#aboutus">About us</a>
+        </nav>        
+          
+        
+        <script>
+            const links = document.querySelectorAll('.navbar a');
+          
+            links.forEach(link => {
+              link.addEventListener('click', () => {
+                links.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+              });
+            });
+          </script>
+  
+        <div class="icons">
+            <div class="dropdown">
+            <a href="#" class="fas fa-user user-icon"></a>
+            <div class="dropdown-content">
+                <a href ="login.php">Login</a>
+                <a href ="signup.php">Sign up</a>
+            </div>
+        </div>
+        </div>
+
+
+
+    </header>
+
+     <!-- header section ends -->
+
+     <!-- home section starts  -->
+
+     <section class="home" id="home">
+
+        <div class="carousel">
+            <div class="carousel-images">
+                <img src="css/images/model3.jpg" alt="Slide 1">
+                <img src="css/images/Cat2noBg.jpg" alt="Slide 2">
+                <img src="css/images/model2.jpg" alt="Slide 3">
+                <img src="css/images/cat1Nobg.jpg" alt="Slide 4">
+
+            </div>
+
+            <!-- Dots-->
+             <div class="carousel-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+             </div>
+        </div>
+
+        <div class="content">
+            <h3></h3>
+            <a href="#" class="btn">GET QUOTE NOW!</a>
+        </div>
+     </section>
+
+     <script>
+        const carouselImages = document.querySelector('.carousel-images');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = carouselImages.children.length;
+        let index = 0;
+
+        function showSlide(i) {
+            carouselImages.style.transform = `translateX(-${i * 100}%)`;
+            dots.forEach(dot => dot.classList.remove('active'));
+            if (dots[i]) dots[i].classList.add('active');
+        }
+
+        function nextSlide() {
+            index = (index + 1) % totalSlides;
+            showSlide(index);
+        }
+
+        let autoplay = setInterval(nextSlide, 4000);
+
+        dots.forEach((dot, i) => {
+            dot.addEventListener('click', () => {
+            index = i;
+            showSlide(index);
+            clearInterval(autoplay);
+            autoplay = setInterval(nextSlide, 4000);
+            });
+        });
+
+        showSlide(index);
+      </script>
+      
+     <!-- home section ends    -->
+
+     <!-- book appointment starts -->
+
+     <section class="bookapointment" id="bookapointment">
+    
+         <h1 class="heading"><span> book </span> appointment </h1>
+         <div class="row">
+
+                <img src="css/images/Cat2noBg.jpg" alt="Cat 1">
+         </div>
+
+     </section>
+
+
+     <!-- book appointment ends -->
+
+     <!-- footer section starts -->
+
+     <footer class="custom-footer">
+
+        <div class="footer-container">
+            <div class="footer-box image-box">
+                <img src="css/images/russ.jpg" alt="Russ Cuevas" />
+            </div>
+
+
+            <div class="footer-box info-box">
+                <div class="logo">
+                    <span class="logo-text"> R | C</span>
+                    <p class="logo-subtext">Russ Cuevas</p>
+            </div>
+
+            <p>Russ Cuevas Couture Kalawaann, Pasig City, Metro Manila, 1600, NCR, Philippines</p>
+            <p><i class="fa-regular fa-calendar"></i> Monday - Saturday | 9AM - 7PM</p>
+            <p class="note">Strickly by appoinment only.</p>
+            <div class="social-icons">
+                <a href="https://www.facebook.com/russcuevascouture"><img src="css/images/fb.png" alt="facebook" /></a>
+                <a href="https://www.instagram.com/russcuevas/"><img src="css/images/ig.png" alt="instagram" /></a>
+                <a href="https://www.tiktok.com/@russcuevas?lang=en"><img src="css/images/tiktok.png" alt="tiktok" /></a>
+            </div>
+        </div>
+
+        <div class="footer-box links-box">
+            <a href="faq.html">FAQ</a>
+            <a href="privacy.html">PRIVACY POLICY</a>
+            <a href="terms.html">TERMS & CONDITIONS</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2025 Russ Cuevas Couture. All Rights Reserved.</p>
+    </div>
+
+</footer>
+
+     <!-- footer section ends -->
+
+
+
+
+
+
+    </body>
+</html>

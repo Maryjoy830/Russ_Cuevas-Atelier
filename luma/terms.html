@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Russ Cuevas</title>
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+        <link rel="stylesheet" href="css//style.css">
+
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+
+
+    </head>
+    <body>
+    <!-- header section starts -->
+
+    <header>
+
+        <input type="checkbox" name="" id="toggler">
+        <label for="toggler" class="fas fa-bars"></label>
+
+        <a href="russc.html" class="logo-box">
+            <div class="logo-text">R|C</div>
+            <div class="logo-subtext">Russ Cuevas</div>
+        </a>
+
+        <nav class="navbar">
+            <div class="dropdown">
+                <a href="#gallery">Gallery<i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-content">
+                    <a href="#wedding">Wedding</a>
+                    <a href="#events">Events</a>
+                    <a href="#portraits">Portraits</a>
+                </div>
+            </div>
+            <a href="#bookappointment">Book Appointment</a>
+            <a href="#getquote">Get A Quote</a>
+            <a href="#aboutus">About us</a>
+        </nav>        
+          
+        
+        <script>
+            const links = document.querySelectorAll('.navbar a');
+          
+            links.forEach(link => {
+              link.addEventListener('click', () => {
+                links.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+              });
+            });
+          </script>
+  
+        <div class="icons">
+            <div class="dropdown">
+            <a href="#" class="fas fa-user user-icon"></a>
+            <div class="dropdown-content">
+                <a href ="login.php">Login</a>
+                <a href ="signup.php">Sign up</a>
+            </div>
+        </div>
+        </div>
+
+
+
+    </header>
+
+     <!-- header section ends -->
+
+     <main class="page-content">
+        <h1 class="page-title">Terms & Conditions</h1>
+    
+        <p>These Terms govern your use of our site and services. By accessing or using our site, you agree to comply with these Terms.</p>
+    
+        <h2>The Site is an Online Store</h2>
+        <p>The Site is an online store. The Company provides The Site to allow buyers to purchase products listed on the site.</p>
+        <p>You agree to release the Company from any responsibility for any dispute that arises with another user of The Site. You agree that The Company cannot be deemed liable for your use of The Site. You agree to use The Company’s products and services at your own risk.</p>
+    
+        <h2>User Eligibility and Responsibility</h2>
+        <p>The Company’s products and services are available only to persons 18 years of age or older. Please do not use the site if you do not satisfy this condition.</p>
+        <p>The Company reserves the right to refuse service at its own discretion at any time.</p>
+        <p>You agree to the following hyperlinked policies: <a href="#">Privacy Policy</a>.</p>
+        <p>You are responsible for all activity created under your account. You agree to keep your password private and inform The Company if there has been a breach of your account.</p>
+        <p>You agree to keep your account information, and any content you create, accurate, current, and complete.</p>
+        <p>You agree to comply with all applicable domestic and international laws regarding your use of The Site and not to use The Site for illegal activities.</p>
+        <p>You agree not to engage in any activity that negatively impacts The Company’s branding, revenue, or the quality of its products and services.</p>
+    
+        <h2>Buying</h2>
+        <p>You agree to pay for all orders or cancel the order within the time allocated by the seller.</p>
+    
+        <h2>Intellectual Property</h2>
+        <p>The Company reserves the right to remove user-created content that impacts its own intellectual property at its own discretion.</p>
+    
+        <h2>No Guarantee</h2>
+        <p>The Company reserves the right to perform maintenance on The Site as required.</p>
+        <p>The Company does not guarantee continuous, uninterrupted access to The Site.</p>
+        <p>The Company does not guarantee that private information will remain private, as third parties may unlawfully intercept access or private communications and transmissions.</p>
+        <p>You agree not to hold The Company liable for the impact of downtime caused by maintenance or any unscheduled system activity.</p>
+    
+        <h2>Indemnity</h2>
+        <p>You agree to indemnify and hold The Company harmless from any claim or demand arising out of your breach of this agreement or the documents it incorporates by reference, or your violation of any law or the rights of a third party.</p>
+    
+        <h2>No Agency</h2>
+        <p>The terms and provisions of this Agreement shall not be interpreted as creating an agency, partnership, joint venture, employee-employer, or franchisor-franchisee relationship between yourself and The Company. A Member may not bind or obligate The Company without The Company’s prior written consent.</p>
+    
+        <h2>Law of Choice</h2>
+        <p>The Company will comply with the relevant laws and regulations of the Republic of the Philippines.</p>
+    </main>
+    
+    
+    <script>
+        const faqItems = document.querySelectorAll('.faq-item');
+    
+        faqItems.forEach(item => {
+            item.addEventListener('click', () => {
+                faqItems.forEach(i => {
+                    if (i !== item) i.classList.remove('open');
+                });
+                item.classList.toggle('open');
+            });
+        });
+    </script>
+    
+     <!-- home section starts  -->
+
+     <section class="home" id="home">
+
+        <div class="carousel">
+            <div class="carousel-images">
+                <img src="css/images/model3.jpg" alt="Slide 1">
+                <img src="css/images/Cat2noBg.jpg" alt="Slide 2">
+                <img src="css/images/model2.jpg" alt="Slide 3">
+                <img src="css/images/cat1Nobg.jpg" alt="Slide 4">
+
+            </div>
+
+            <!-- Dots-->
+             <div class="carousel-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+             </div>
+        </div>
+
+        <div class="content">
+            <h3></h3>
+            <a href="#" class="btn">GET QUOTE NOW!</a>
+        </div>
+     </section>
+
+     <script>
+        const carouselImages = document.querySelector('.carousel-images');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = carouselImages.children.length;
+        let index = 0;
+
+        function showSlide(i) {
+            carouselImages.style.transform = `translateX(-${i * 100}%)`;
+            dots.forEach(dot => dot.classList.remove('active'));
+            if (dots[i]) dots[i].classList.add('active');
+        }
+
+        function nextSlide() {
+            index = (index + 1) % totalSlides;
+            showSlide(index);
+        }
+
+        let autoplay = setInterval(nextSlide, 4000);
+
+        dots.forEach((dot, i) => {
+            dot.addEventListener('click', () => {
+            index = i;
+            showSlide(index);
+            clearInterval(autoplay);
+            autoplay = setInterval(nextSlide, 4000);
+            });
+        });
+
+        showSlide(index);
+      </script>
+      
+     <!-- home section ends    -->
+
+     <!-- footer section starts -->
+
+     <footer class="custom-footer">
+
+        <div class="footer-container">
+            <div class="footer-box image-box">
+                <img src="css/images/russ.jpg" alt="Russ Cuevas" />
+            </div>
+
+
+            <div class="footer-box info-box">
+                <div class="logo">
+                    <span class="logo-text"> R | C</span>
+                    <p class="logo-subtext">Russ Cuevas</p>
+            </div>
+
+            <p>Russ Cuevas Couture Kalawaann, Pasig City, Metro Manila, 1600, NCR, Philippines</p>
+            <p><i class="fa-regular fa-calendar"></i> Monday - Saturday | 9AM - 7PM</p>
+            <p class="note">Strickly by appoinment only.</p>
+            <div class="social-icons">
+                <a href="https://www.facebook.com/russcuevascouture"><img src="css/images/fb.png" alt="facebook" /></a>
+                <a href="https://www.instagram.com/russcuevas/"><img src="css/images/ig.png" alt="instagram" /></a>
+                <a href="https://www.tiktok.com/@russcuevas?lang=en"><img src="css/images/tiktok.png" alt="tiktok" /></a>
+            </div>
+        </div>
+
+        <div class="footer-box links-box">
+            <a href="faq.html">FAQ</a>
+            <a href="privacy.html">PRIVACY POLICY</a>
+            <a href="terms.html">TERMS & CONDITIONS</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2025 Russ Cuevas Couture. All Rights Reserved.</p>
+    </div>
+
+</footer>
+
+     <!-- footer section ends -->
+
+
+
+
+
+
+    </body>
+</html>
